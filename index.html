@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bilingual Buddy - Cantonese to English & Mandarin</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Theme color for browser chrome -->
+    <meta name="theme-color" content="#6366f1">
+
+    <!-- Apple PWA tags (required for "Add to Home Screen" on iPhone) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="語伴">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('[SW] Registered:', reg.scope))
+                    .catch(err => console.warn('[SW] Registration failed:', err));
+            });
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-titles">
+                <h1>Bilingual Buddy</h1>
+                <p>Learn English and Mandarin easily!</p>
+            </div>
+            <div class="header-controls">
+                <span id="current-provider-badge" class="provider-badge">OpenAI</span>
+                <button id="daily-scenarios-btn" class="icon-button" title="每日情景 (Daily Scenarios)"><i
+                        class="fas fa-lightbulb"></i></button>
+                <button id="settings-btn" class="icon-button" title="Settings"><i class="fas fa-cog"></i></button>
+            </div>
+        </header>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container" id="chat-container">
+            <!-- Example system message -->
+            <div class="message system-message">
+                <div class="message-bubble gradient-border">
+                    <p>Hello! 我係你嘅 AI 語言夥伴。喺下面輸入你想練習嘅粵語句子，我會幫你翻譯成英文同普通話，仲會教你點樣讀添！</p>
+                </div>
+            </div>
+            <!-- Dynamic Messages will go here -->
+        </main>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="target-language-selector">
+                <label>Learn:</label>
+                <select id="target-language">
+                    <option value="both">英語 及 普通話 (Both)</option>
+                    <option value="en">英語 (English Only)</option>
+                    <option value="zh">普通話 (Mandarin Only)</option>
+                </select>
+                <label style="margin-left: 10px;">速度:</label>
+                <select id="playback-speed">
+                    <option value="1">1.0x</option>
+                    <option value="0.75">0.75x</option>
+                    <option value="0.5">0.5x</option>
+                </select>
+            </div>
+            <div class="text-input-group">
+                <textarea id="text-input" placeholder="在此輸入粵語句子..." rows="3"></textarea>
+            </div>
+
+            <div class="action-buttons">
+                <button id="clear-btn" class="clear-button" title="清除內容 (Clear)">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <button id="send-btn" class="send-button">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>發送 (Send)</span>
+                </button>
+            </div>
+
+            <div id="loading-indicator" class="loading-indicator hidden">
+                <i class="fas fa-spinner fa-spin"></i> Processing...
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button id="close-settings-btn" class="icon-button"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-provider">AI Provider 模型提供者</label>
+                    <select id="api-provider">
+                        <option value="openai">OpenAI (預設)</option>
+                        <option value="github">GitHub Models</option>
+                        <option value="gemini">Google Gemini</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-top: 12px;">
+                    <label for="api-key">API Key / Token (Optional)</label>
+                    <input type="password" id="api-key" placeholder="sk-...">
+                    <p class="help-text">If left blank, the app will use free basic translations to demonstrate the
+                        functionality.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-settings-btn" class="primary-button">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
